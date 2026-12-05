@@ -1,0 +1,7 @@
+detector: rarity_rolling
+baseline_mode: rolling_window
+window_days: 7
+min_lag_hours: 24
+first_seen_mode: window
+first_seen_weight: 0.6
+freq_smoothing: 1.0

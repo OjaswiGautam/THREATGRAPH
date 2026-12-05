@@ -1,0 +1,4 @@
+detector: rarity
+baseline_mode: rolling_expanding
+window_days: 7
+min_lag_hours: 24

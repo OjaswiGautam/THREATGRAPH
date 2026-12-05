@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Per-event detector score output",
+  "fields": [
+    {"name": "event_id", "type": "string", "nullable": false},
+    {"name": "event_time_s", "type": "int64", "nullable": false},
+    {"name": "raw_score", "type": "float64", "nullable": false},
+    {"name": "z_score", "type": "float64", "nullable": false},
+    {"name": "percentile", "type": "float64", "nullable": false},
+    {"name": "reasons_json", "type": "string", "nullable": false}
+  ]
+}

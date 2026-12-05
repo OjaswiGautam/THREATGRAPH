@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "treatgraph"
+version = "0.1.0"
+description = "Graph-Based AI for Enterprise Cyber Threat Detection (v1 Research Prototype)"
+requires-python = ">=3.11"
+dependencies = [
+    "polars>=1.0.0",
+    "duckdb>=1.0.0",
+    "pyarrow>=16.0.0",
+    "pydantic>=2.7.0",
+    "pyyaml>=6.0.1",
+    "scikit-learn>=1.5.0",
+    "igraph>=0.11.0",
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.30.0",
+    "sqlalchemy>=2.0.30",
+    "alembic>=1.13.0",
+    "psycopg[binary]>=3.1.19",
+]
+
+[project.optional-dependencies]
+gnn = [
+    "torch>=2.3.0",
+    "torch-geometric>=2.5.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "import-linter>=2.0",
+    "ruff>=0.4.0",
+    "schemathesis>=3.27.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.importlinter]
+root_package = "treatgraph"
+
+[[tool.importlinter.contracts]]
+name = "M0 contracts must not import any other treatgraph package"
+type = "forbidden"
+source_modules = ["treatgraph.contracts"]
+forbidden_modules = [
+    "treatgraph.ingest",
+    "treatgraph.entity",
+    "treatgraph.graph",
+    "treatgraph.features",
+    "treatgraph.detect",
+    "treatgraph.rank",
+    "treatgraph.correlate",
+    "treatgraph.explain",
+    "treatgraph.eval",
+    "treatgraph.publish",
+    "treatgraph.api",
+    "treatgraph.worker",
+]
+
+[[tool.importlinter.contracts]]
+name = "Pipeline stages are isolated from each other and from API"
+type = "independence"
+modules = [
+    "treatgraph.ingest",
+    "treatgraph.entity",
+    "treatgraph.graph",
+    "treatgraph.features",
+    "treatgraph.detect",
+    "treatgraph.rank",
+    "treatgraph.correlate",
+    "treatgraph.explain",
+    "treatgraph.eval",
+    "treatgraph.publish",
+    "treatgraph.api",
+]
+
+[[tool.importlinter.contracts]]
+name = "Worker must not import API"
+type = "forbidden"
+source_modules = ["treatgraph.worker"]
+forbidden_modules = ["treatgraph.api"]

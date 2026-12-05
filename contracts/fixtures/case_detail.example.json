@@ -1,0 +1,32 @@
+{
+  "id": "0199f0c2-7b1e-7c3a-9d42-5a1e8f6b2c10",
+  "case_key": "sha256:example-stable-key",
+  "title": "Lateral movement from U12@DOM1 across 3 hosts",
+  "behaviour": "lateral_movement",
+  "status": "new",
+  "priority": 1,
+  "risk_score": 0.92,
+  "rank_score": 0.92,
+  "first_event_s": 150120,
+  "last_event_s": 151840,
+  "alert_count": 4,
+  "entity_count": 4,
+  "detector": "rarity",
+  "attack_tags": [
+    {"tactic_id": "TA0008", "technique_id": null, "origin": "automatic"}
+  ],
+  "top_reasons": [
+    {"code": "FIRST_SEEN_PAIR", "text": "User U12@DOM1 authenticated to C452 for the first time", "observed": 1, "baseline": 0}
+  ],
+  "graph": {
+    "nodes": [
+      {"id": "u1", "type": "user", "label": "U12@DOM1", "criticality": 0},
+      {"id": "h1", "type": "host", "label": "C101", "criticality": 0},
+      {"id": "h2", "type": "host", "label": "C452", "criticality": 0}
+    ],
+    "edges": [
+      {"id": "e1", "source": "u1", "target": "h2", "relation": "authenticated_to", "first_s": 150120, "last_s": 151840, "event_count": 4, "max_percentile": 0.9998}
+    ],
+    "truncated": false
+  }
+}

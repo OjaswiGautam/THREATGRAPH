@@ -1,0 +1,15 @@
+dataset:
+  name: lanl_cyber1
+  origin_s: 1
+  sources_v1: ["auth"]
+
+splits:
+  # Rolling baseline & dev/test split (see ADR-001)
+  calibration_window_days: 7
+  dev_start_s: 604800     # Day 7
+  dev_end_s: 1209600      # Day 14
+  test_start_s: 1209600   # Day 14 onward (frozen until Phase 5)
+
+reproducibility:
+  seeds: [42, 43, 44, 45, 46]
+  quarantine_max_ratio: 0.001

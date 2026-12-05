@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data & Artifacts (never commit raw LANL files, Parquet, labels, or models)
+data/raw/*
+!data/raw/.gitkeep
+data/events/*
+!data/events/.gitkeep
+data/quarantine/*
+!data/quarantine/.gitkeep
+data/graphs/*
+!data/graphs/.gitkeep
+data/features/*
+!data/features/.gitkeep
+data/scores/*
+!data/scores/.gitkeep
+data/models/*
+!data/models/.gitkeep
+data/labels/*
+!data/labels/.gitkeep
+mlruns/
+
+# Frontend
+web/node_modules/
+web/dist/
+
+# Environment & OS
+.env
+.DS_Store
+Thumbs.db

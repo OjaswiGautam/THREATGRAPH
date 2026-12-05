@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Normalized LANL event contract (auth-first in v1)",
+  "fields": [
+    {"name": "event_id", "type": "string", "nullable": false},
+    {"name": "source", "type": "string", "nullable": false, "enum": ["auth", "proc", "flow", "dns"]},
+    {"name": "event_time_s", "type": "int64", "nullable": false},
+    {"name": "src_host_id", "type": "string", "nullable": false},
+    {"name": "dst_host_id", "type": "string", "nullable": true},
+    {"name": "user_id", "type": "string", "nullable": true},
+    {"name": "dst_user_id", "type": "string", "nullable": true},
+    {"name": "auth_type", "type": "string", "nullable": true},
+    {"name": "logon_type", "type": "string", "nullable": true},
+    {"name": "orientation", "type": "string", "nullable": true},
+    {"name": "success", "type": "boolean", "nullable": true}
+  ]
+}

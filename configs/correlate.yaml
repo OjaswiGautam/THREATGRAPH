@@ -1,0 +1,13 @@
+alert_selection:
+  mode: rolling_zscore
+  min_z_score: 3.5
+
+linking:
+  max_gap_s: 3600
+  hub_degree_cap_pct: 0.01
+  log_hub_dropped_links: true
+  max_alerts_per_case: 200
+
+budget:
+  daily_case_limit: 50
+  explain_survivors_only: true

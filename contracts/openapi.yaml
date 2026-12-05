@@ -1,0 +1,14 @@
+openapi: 3.1.0
+info:
+  title: TreatGraph API
+  version: 0.1.0-draft
+  description: >
+    Placeholder contract. Per Architecture Review (H1), full endpoint freeze
+    occurs at Phase 3 once real Alert, Reason, and Case objects stabilize.
+paths:
+  /api/v1/health/live:
+    get:
+      summary: Liveness probe
+      responses:
+        "200":
+          description: OK

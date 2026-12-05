@@ -1,0 +1,49 @@
+# Active from Phase 3 (Serving MVP). Phases 0-2 run offline via CLI + Parquet.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: treatgraph
+      POSTGRES_PASSWORD: treatgraph
+      POSTGRES_DB: treatgraph
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: ./backend
+    command: uvicorn treatgraph.api.main:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    # API never mounts data/ or data/labels/
+
+  worker:
+    build: ./backend
+    command: python -m treatgraph.worker.runner
+    env_file: .env
+    depends_on:
+      - db
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./data/events:/app/data/events
+      - ./data/quarantine:/app/data/quarantine
+      - ./data/graphs:/app/data/graphs
+      - ./data/features:/app/data/features
+      - ./data/scores:/app/data/scores
+      - ./data/models:/app/data/models
+      # NOTE: data/labels is intentionally NOT mounted here.
+      # Run M9 (eval) in a separate container/process that mounts data/labels:ro only.
+
+  web:
+    build: ./web
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
