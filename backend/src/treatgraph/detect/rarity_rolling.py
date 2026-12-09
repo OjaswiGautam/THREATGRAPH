@@ -102,17 +102,20 @@ class _RollingState:
             self.global_user_seen.update(snapshot.global_user_seen)
 
     def advance_to(self, current_time_s: int) -> None:
-        """Promote lag-eligible observations and evict observations outside the rolling window."""
+        """Promote lag-eligible observations into window and global history, then evict expired."""
         eligible_upper_exclusive = current_time_s - self.lag_seconds
         while self.lag_queue and self.lag_queue[0][0] < eligible_upper_exclusive:
             entry = self.lag_queue.popleft()
             self.window_queue.append(entry)
             _, src_pair, user_pair = entry
             self.src_counts[src_pair] += 1
+            self.global_src_seen.add(src_pair)
             if user_pair is not None:
                 self.user_counts[user_pair] += 1
+                self.global_user_seen.add(user_pair)
 
         # Lower boundary is inclusive: [eligible_upper_exclusive - window_seconds, eligible_upper_exclusive)
+        # Expiration removes observations from rolling counts only, never from global history.
         window_lower_inclusive = eligible_upper_exclusive - self.window_seconds
         while self.window_queue and self.window_queue[0][0] < window_lower_inclusive:
             _, src_pair, user_pair = self.window_queue.popleft()
@@ -125,7 +128,7 @@ class _RollingState:
                     del self.user_counts[user_pair]
 
     def record_group(self, group: Sequence[EligibleEvent]) -> None:
-        """Record a completed timestamp group into rolling/lag queues and global seen sets."""
+        """Record a completed timestamp group; defer global history until lag eligibility when lag > 0."""
         for ev in group:
             src_pair: HostPair = (ev.src_host_id, ev.dst_host_id)
             user_pair: UserHostPair | None = (
@@ -137,11 +140,10 @@ class _RollingState:
             else:
                 self.window_queue.append(entry)
                 self.src_counts[src_pair] += 1
+                self.global_src_seen.add(src_pair)
                 if user_pair is not None:
                     self.user_counts[user_pair] += 1
-            self.global_src_seen.add(src_pair)
-            if user_pair is not None:
-                self.global_user_seen.add(user_pair)
+                    self.global_user_seen.add(user_pair)
 
     def to_snapshot(self) -> RollingWindowSnapshot:
         return RollingWindowSnapshot(

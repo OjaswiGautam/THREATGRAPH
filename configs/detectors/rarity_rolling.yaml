@@ -1,3 +1,11 @@
+# Provisional Phase 1 rolling-window rarity configuration.
+# Status: Provisionally selected using synthetic development-period evidence only.
+# Real-LANL development-period tuning has NOT been completed yet.
+#
+# Architectural policy constraints (not free tuning knobs without architect review):
+# - min_lag_hours >= 24 (C3: fixed 24-72h lag policy; configs/base.yaml sets split boundaries)
+# Tunable hyperparameters (dev-period only):
+# - window_days, first_seen_mode, first_seen_weight, freq_smoothing
 detector: rarity_rolling
 baseline_mode: rolling_window
 window_days: 7

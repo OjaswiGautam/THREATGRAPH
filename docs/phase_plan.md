@@ -12,7 +12,7 @@ Team Roles: **System Architect**, **Backend Engineer**, **Frontend Engineer**, *
 
 ## Phase 1 — End-to-End Offline Baseline (Weeks 3–5)
 - **System Architect**: Finalize non-saturated scoring, quantile priority, reordered correlate (`M7 -> M6/budget -> M8 -> M10`), and stable `case_key`.
-- **ML Engineer**: Rolling-baseline `rarity` detector tuned strictly on the dev period.
+- **ML Engineer**: Rolling-baseline `rarity` detector tuned strictly on the dev period. *(Rolling-baseline rarity detector implementation complete and supervisor-approved for freeze. Real-LANL development-period hyperparameter tuning remains pending dataset availability; see [phase1_ml_freeze.md](phase1_ml_freeze.md).)*
 - **Backend Engineer**: M7 correlation with hub-drop logging, daily budget (50/day), and stable `case_key`.
 - **QA Engineer**: Case-level metric tests, percolation & giant-component checks.
 - **Frontend Engineer**: Static read-only case viewer reading exported JSON files.
